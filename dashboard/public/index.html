@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Placement algorithm selector</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/page.css">
+</head>
+<body>
+<header>
+  <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="6" r="4"/><circle cx="6" cy="25" r="4"/><circle cx="26" cy="25" r="4"/><path d="M16 10v6M16 16l-8 6M16 16l8 6"/></svg>
+  <h1>Placement algorithm selector</h1>
+  <p id="now" aria-live="polite">Loading…</p>
+</header>
+
+<main>
+  <section class="card run">
+    <div class="row">
+      <button id="run" type="button" disabled>Start</button>
+      <button id="restart" class="plain" type="button" hidden>New run</button>
+      <button id="clear" class="plain" type="button" title="Removes all scenarios from the plots and the storage. The model stays." disabled>Clear</button>
+    </div>
+    <div>
+      <p class="pair"><span id="run-text">Run</span><span id="run-left"></span></p>
+      <progress id="run-bar" max="1" value="0" aria-label="Progress of the run"></progress>
+    </div>
+    <div class="single">
+      <label for="length">Length</label><output id="length-text" for="length"></output>
+      <input id="length" type="range" min="0" max="100" value="100">
+    </div>
+    <div class="single">
+      <label for="speed">Speed</label><output id="speed-text" for="speed"></output>
+      <input id="speed" type="range" min="0" max="7" value="4">
+    </div>
+  </section>
+
+  <aside>
+    <section class="card" id="settings" hidden>
+      <h2>Scenarios</h2>
+      <div class="modes" role="radiogroup" aria-label="How the scenarios change">
+        <label><input type="radio" name="mode" value="manual" checked><span>Manual</span></label>
+        <label><input type="radio" name="mode" value="auto"><span>Automatic</span></label>
+      </div>
+      <p class="pair"><span id="traffic"></span><span id="moving"></span></p>
+      <progress id="moving-bar" max="1" value="0" aria-label="Progress of the change of the settings"></progress>
+      <button id="finish" class="plain" type="button" hidden>Finish the change now</button>
+
+      <div id="automatic" hidden>
+        <div class="single">
+          <label for="auto-over">Drift over</label><output id="auto-over-text" for="auto-over"></output>
+          <input id="auto-over" type="range" min="0" max="1000" step="10">
+        </div>
+        <div class="single">
+          <label for="auto-hold">Then stay for</label><output id="auto-hold-text" for="auto-hold"></output>
+          <input id="auto-hold" type="range" min="50" max="1000" step="10">
+        </div>
+      </div>
+
+      <div id="manual">
+        <div class="start"><label for="preset">Start from</label><select id="preset"></select></div>
+        <div id="sliders" title="Each scenario draws its values between the two ends"></div>
+        <div class="single">
+          <label for="over">Change over</label><output id="over-text" for="over"></output>
+          <input id="over" type="range" min="0" max="1000" step="10" value="300">
+        </div>
+        <div class="apply">
+          <p id="estimate" class="note"></p>
+          <div class="row"><button id="apply" type="button" disabled>Apply</button><button id="undo" class="plain" type="button" hidden>Undo</button></div>
+        </div>
+      </div>
+    </section>
+  </aside>
+
+  <div id="results"></div>
+
+  <section class="card wide">
+    <h2>The system</h2>
+    <div class="scroll">
+      <svg id="system" viewBox="0 20 1360 580" role="img" aria-label="The system in four parts: the edge-cloud continuum, the selection of an algorithm for every scenario, the adaptation of the model after a drift, and monitoring"></svg>
+    </div>
+    <details><summary>Latest scenarios</summary><div class="scroll"><table id="table"></table></div></details>
+    <details><summary>Earlier decisions</summary><ol id="earlier"></ol></details>
+  </section>
+</main>
+<script type="module" src="/page.js"></script>
+</body>
+</html>

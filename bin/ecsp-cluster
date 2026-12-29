@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+set -euo pipefail
+source "$(dirname "${BASH_SOURCE[0]}")/guard.sh"
+case "${1:-}" in
+  create)
+    docker info >/dev/null 2>&1 || stop "Docker Desktop is not running"
+    mkdir -p "$(dirname "$CONFIG")"
+    extra=()
+    [ -f "$PROJECT/k8s/kind.yaml" ] && extra=(--config "$PROJECT/k8s/kind.yaml")
+    kind create cluster --name "$CLUSTER" --kubeconfig "$CONFIG" ${extra[@]+"${extra[@]}"}
+    chmod 600 "$CONFIG" ;;
+  delete) kind delete cluster --name "$CLUSTER" --kubeconfig "$CONFIG" ;;
+  status) require_kind_cluster; exec kubectl --kubeconfig "$CONFIG" --context "$CONTEXT" get nodes ;;
+  *) stop "use create, delete or status" ;;
+esac

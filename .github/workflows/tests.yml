@@ -1,0 +1,65 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  SIMULATOR_REPOSITORY: ms-garshasbi/service-placement-simulator
+  SIMULATOR_COMMIT: 153010df99e076eae88d6bdc481e1087668df095
+
+defaults:
+  run:
+    working-directory: ecsp-mlops
+
+jobs:
+  test:
+    name: ${{ matrix.part }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [project, generator, training, api, monitor, dashboard]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with: { path: ecsp-mlops, persist-credentials: false }
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        if: matrix.part == 'generator'
+        with:
+          repository: ${{ env.SIMULATOR_REPOSITORY }}
+          ref: ${{ env.SIMULATOR_COMMIT }}
+          path: service-placement-simulator
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        if: contains(fromJSON('["generator", "project", "dashboard"]'), matrix.part)
+        with: { node-version: 18 }
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+        if: contains(fromJSON('["training", "api", "monitor"]'), matrix.part)
+        with: { version: "0.12.7" }
+      - run: bin/ecsp-test ${{ matrix.part }}
+
+  images:
+    name: container images
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with: { path: ecsp-mlops, persist-credentials: false }
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: ${{ env.SIMULATOR_REPOSITORY }}
+          ref: ${{ env.SIMULATOR_COMMIT }}
+          path: service-placement-simulator
+          persist-credentials: false
+      - run: bin/ecsp-build

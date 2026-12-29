@@ -1,0 +1,48 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: mlflow }
+spec:
+  replicas: 1
+  strategy: { type: Recreate }
+  selector: { matchLabels: { app: mlflow } }
+  template:
+    metadata: { labels: { app: mlflow } }
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      securityContext: { runAsNonRoot: true, runAsUser: 1000, runAsGroup: 1000, fsGroup: 1000, seccompProfile: { type: RuntimeDefault } }
+      containers:
+        - name: mlflow
+          image: ecsp/training:dev
+          imagePullPolicy: Never
+          command: [mlflow, server]
+          args:
+            - --host=0.0.0.0
+            - --port=5000
+            - --workers=1
+            - --backend-store-uri=sqlite:////mlflow/mlflow.db
+            - --artifacts-destination=/mlflow/artifacts
+            - --allowed-hosts=mlflow:5000,localhost:5050,127.0.0.1:5050
+          ports: [{ name: http, containerPort: 5000 }]
+          env:
+            - { name: MLFLOW_DISABLE_TELEMETRY, value: "true" }
+            - { name: MLFLOW_SERVER_ENABLE_JOB_EXECUTION, value: "false" }
+          resources: { requests: { cpu: 100m, memory: 512Mi }, limits: { memory: 1500Mi } }
+          startupProbe: { httpGet: { path: /health, port: http, httpHeaders: [{ name: Host, value: "localhost:5050" }] }, periodSeconds: 2, failureThreshold: 60 }
+          livenessProbe: { httpGet: { path: /health, port: http, httpHeaders: [{ name: Host, value: "localhost:5050" }] }, periodSeconds: 15, timeoutSeconds: 5 }
+          readinessProbe: { httpGet: { path: /health, port: http, httpHeaders: [{ name: Host, value: "localhost:5050" }] }, periodSeconds: 5, timeoutSeconds: 5 }
+          securityContext: { allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: { drop: [ALL] } }
+          volumeMounts:
+            - { name: tmp, mountPath: /tmp }
+            - { name: mlflow, mountPath: /mlflow }
+      volumes:
+        - { name: tmp, emptyDir: {} }
+        - { name: mlflow, persistentVolumeClaim: { claimName: mlflow } }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: mlflow, labels: { app: mlflow } }
+spec:
+  type: NodePort
+  selector: { app: mlflow }
+  ports: [{ name: http, port: 5000, targetPort: http, nodePort: 30050 }]

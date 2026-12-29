@@ -1,0 +1,8 @@
+{
+  "name": "ecsp-dashboard",
+  "version": "0.1.0",
+  "private": true,
+  "description": "One page that shows the loop live, with buttons for the simulator",
+  "scripts": { "start": "node src/server.js", "test": "node --test test/" },
+  "engines": { "node": ">=18" }
+}

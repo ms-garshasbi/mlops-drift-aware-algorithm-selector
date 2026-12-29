@@ -1,0 +1,34 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: dashboard }
+spec:
+  replicas: 1
+  selector: { matchLabels: { app: dashboard } }
+  template:
+    metadata: { labels: { app: dashboard } }
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      securityContext: { runAsNonRoot: true, runAsUser: 1000, runAsGroup: 1000, seccompProfile: { type: RuntimeDefault } }
+      containers:
+        - name: dashboard
+          image: ecsp/dashboard:dev
+          imagePullPolicy: Never
+          ports: [{ name: http, containerPort: 3000 }]
+          env:
+            - { name: SIMULATOR_URL, value: "http://simulator:8010" }
+            - { name: MONITOR_URL, value: "http://monitor:8020" }
+            - { name: API_URL, value: "http://api:8000" }
+            - { name: PROMETHEUS_URL, value: "http://prometheus:9090" }
+          resources: { requests: { cpu: 50m, memory: 64Mi }, limits: { memory: 256Mi } }
+          livenessProbe: { httpGet: { path: /health, port: http }, periodSeconds: 15, timeoutSeconds: 5 }
+          readinessProbe: { httpGet: { path: /health, port: http }, periodSeconds: 5, timeoutSeconds: 5 }
+          securityContext: { allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: { drop: [ALL] } }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: dashboard, labels: { app: dashboard } }
+spec:
+  type: NodePort
+  selector: { app: dashboard }
+  ports: [{ name: http, port: 3000, targetPort: http, nodePort: 30030 }]

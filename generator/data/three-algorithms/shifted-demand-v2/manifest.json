@@ -1,0 +1,133 @@
+{
+  "createdAt": "2026-12-29T13:48:45.139Z",
+  "profile": "shifted-demand",
+  "seed": 12,
+  "workers": 5,
+  "seconds": 36,
+  "skipped": [],
+  "baseScenarios": 200,
+  "rows": 4200,
+  "wins": {
+    "LRC": 1133,
+    "SA": 797,
+    "M-2-4-8": 2270
+  },
+  "failures": {
+    "LRC": 1,
+    "SA": 1,
+    "M-2-4-8": 5
+  },
+  "features": [
+    "node_cpu_mean",
+    "node_cpu_std",
+    "node_memory_mean",
+    "node_memory_std",
+    "node_reliability_mean",
+    "node_reliability_std",
+    "cpu_ratio",
+    "memory_ratio",
+    "service_cpu_mean",
+    "service_cpu_std",
+    "service_memory_mean",
+    "service_memory_std",
+    "service_data_size_mean",
+    "service_data_size_std",
+    "service_reliability_mean",
+    "service_reliability_std",
+    "link_bandwidth_mean",
+    "link_bandwidth_std",
+    "link_delay_mean",
+    "link_delay_std",
+    "bandwidth_ratio",
+    "users",
+    "computing_nodes",
+    "components",
+    "versions",
+    "alpha",
+    "beta"
+  ],
+  "simulatorCommit": "153010df99e076eae88d6bdc481e1087668df095",
+  "neuralWeightsSha256": "8c063fe25f28bc2047eeee76b13553ed95dde0ae8a6c7a79475c76ee84b4e5c4",
+  "datasetSha256": "e596ab598b3611807ffc308908fc10912f1939ee1e679b0c1da6960711b81867",
+  "config": {
+    "pool": [
+      "LRC",
+      "SA",
+      "M-2-4-8"
+    ],
+    "fallback": "TCA",
+    "referenceHeuristics": [
+      "LRC",
+      "TCA",
+      "MP"
+    ],
+    "alphaStep": 0.05,
+    "qualityWeights": {
+      "responseTime": 0.333333,
+      "softwareReliability": 0.333333,
+      "hardwareReliability": 0.333333
+    },
+    "algorithms": {
+      "SA": {
+        "temperature": 0.001,
+        "termination": 0.000005,
+        "alpha": 0.994716,
+        "rate": 0.02
+      }
+    },
+    "profiles": {
+      "shifted-demand": {
+        "users": [
+          2,
+          20
+        ],
+        "computingNodes": [
+          4,
+          50
+        ],
+        "components": [
+          3,
+          6
+        ],
+        "versions": [
+          2,
+          4
+        ],
+        "capacityPercentage": [
+          0.25,
+          0.6
+        ],
+        "workloadSeconds": [
+          0.1,
+          0.25,
+          0.5,
+          1
+        ],
+        "dataSizeMin": [
+          20,
+          40
+        ],
+        "serviceReliabilityMin": [
+          0.8,
+          0.88
+        ],
+        "bandwidthScale": [
+          0.3,
+          2
+        ],
+        "delayScale": [
+          0.5,
+          3
+        ],
+        "capacityScale": [
+          0.6,
+          1.8
+        ],
+        "nodeReliabilityDrop": [
+          0,
+          0.06
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "pool": ["LRC", "SA", "M-2-4-8", "GA", "LP", "M-8-4-3"],
+  "fallback": "TCA",
+  "referenceHeuristics": ["LRC", "TCA", "MP"],
+  "alphaStep": 0.001,
+  "trainingAlphaStep": 0.1,
+  "qualityWeights": { "responseTime": 0.333333, "softwareReliability": 0.333333, "hardwareReliability": 0.333333 },
+  "algorithms": {
+    "SA": { "temperature": 0.001, "termination": 0.000005, "alpha": 0.994716, "rate": 0.02 },
+    "GA": { "populationSize": 20, "iteration": 200, "mutationRate": 0.02, "crossoverRate": 0.5, "selectionSize": 8 }
+  },
+  "profiles": {
+    "normal": {
+      "users": [2, 20], "computingNodes": [4, 50], "components": [3, 6], "versions": [2, 4],
+      "capacityPercentage": [0.25, 0.6], "workloadSeconds": [0.1, 0.25, 0.5, 1],
+      "dataSizeMin": [1, 15], "serviceReliabilityMin": [0.9, 0.985],
+      "bandwidthScale": [0.3, 2], "delayScale": [0.5, 3], "capacityScale": [0.6, 1.8], "nodeReliabilityDrop": [0, 0.06]
+    },
+    "shifted-demand": { "extends": "normal", "dataSizeMin": [20, 40], "serviceReliabilityMin": [0.8, 0.88] },
+    "more-users": { "extends": "normal", "users": [60, 120] },
+    "cpu-heavy": { "extends": "normal", "capacityPercentage": [0.6, 0.85], "memoryDemandScale": [0.2, 0.4] },
+    "memory-heavy": { "extends": "normal", "capacityPercentage": [0.6, 0.85], "cpuDemandScale": [0.2, 0.4] }
+  }
+}

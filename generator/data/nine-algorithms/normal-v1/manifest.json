@@ -1,0 +1,165 @@
+{
+  "createdAt": "2026-12-29T12:21:38.098Z",
+  "profile": "normal",
+  "seed": 1,
+  "workers": 5,
+  "seconds": 249,
+  "baseScenarios": 300,
+  "rows": 6300,
+  "skipped": [],
+  "wins": {
+    "LRC": 665,
+    "TCA": 218,
+    "MP": 1331,
+    "SA": 1807,
+    "GA": 227,
+    "H-PSO": 203,
+    "M-8-4": 549,
+    "M-8-4-3": 677,
+    "M-2-4-8": 623
+  },
+  "failures": {
+    "LRC": 5,
+    "TCA": 0,
+    "MP": 8,
+    "SA": 4,
+    "GA": 3,
+    "H-PSO": 0,
+    "M-8-4": 5,
+    "M-8-4-3": 6,
+    "M-2-4-8": 7
+  },
+  "features": [
+    "node_cpu_mean",
+    "node_cpu_std",
+    "node_memory_mean",
+    "node_memory_std",
+    "node_reliability_mean",
+    "node_reliability_std",
+    "cpu_ratio",
+    "memory_ratio",
+    "service_cpu_mean",
+    "service_cpu_std",
+    "service_memory_mean",
+    "service_memory_std",
+    "service_data_size_mean",
+    "service_data_size_std",
+    "service_reliability_mean",
+    "service_reliability_std",
+    "link_bandwidth_mean",
+    "link_bandwidth_std",
+    "link_delay_mean",
+    "link_delay_std",
+    "bandwidth_ratio",
+    "users",
+    "computing_nodes",
+    "components",
+    "versions",
+    "alpha",
+    "beta"
+  ],
+  "simulatorCommit": "153010df99e076eae88d6bdc481e1087668df095",
+  "neuralWeightsSha256": "8c063fe25f28bc2047eeee76b13553ed95dde0ae8a6c7a79475c76ee84b4e5c4",
+  "datasetSha256": "bf3578c2a6c535f7f253320d1c6965871318215e50447246352c36b6ea29e44c",
+  "config": {
+    "pool": [
+      "LRC",
+      "TCA",
+      "MP",
+      "SA",
+      "GA",
+      "H-PSO",
+      "M-8-4",
+      "M-8-4-3",
+      "M-2-4-8"
+    ],
+    "referenceHeuristics": [
+      "LRC",
+      "TCA",
+      "MP"
+    ],
+    "alphaStep": 0.05,
+    "qualityWeights": {
+      "responseTime": 0.333333,
+      "softwareReliability": 0.333333,
+      "hardwareReliability": 0.333333
+    },
+    "algorithms": {
+      "SA": {
+        "temperature": 0.001,
+        "termination": 0.000005,
+        "alpha": 0.994716,
+        "rate": 0.02
+      },
+      "GA": {
+        "populationSize": 20,
+        "iteration": 200,
+        "mutationRate": 0.02,
+        "crossoverRate": 0.5,
+        "selectionSize": 8
+      },
+      "H-PSO": {
+        "populationSize": 10,
+        "iteration": 5,
+        "w": 0.6,
+        "c1": 0.5,
+        "c2": 2,
+        "seedMutationRate": 0.1
+      }
+    },
+    "profiles": {
+      "normal": {
+        "users": [
+          2,
+          20
+        ],
+        "computingNodes": [
+          4,
+          50
+        ],
+        "components": [
+          3,
+          6
+        ],
+        "versions": [
+          2,
+          4
+        ],
+        "capacityPercentage": [
+          0.25,
+          0.6
+        ],
+        "workloadSeconds": [
+          0.1,
+          0.25,
+          0.5,
+          1
+        ],
+        "dataSizeMin": [
+          1,
+          15
+        ],
+        "serviceReliabilityMin": [
+          0.9,
+          0.985
+        ],
+        "bandwidthScale": [
+          0.3,
+          2
+        ],
+        "delayScale": [
+          0.5,
+          3
+        ],
+        "capacityScale": [
+          0.6,
+          1.8
+        ],
+        "nodeReliabilityDrop": [
+          0,
+          0.06
+        ]
+      }
+    }
+  }
+}

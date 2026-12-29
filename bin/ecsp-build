@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+set -euo pipefail
+source "$(dirname "${BASH_SOURCE[0]}")/guard.sh"
+SIMULATOR="$PROJECT/../service-placement-simulator"
+build() {
+  local name="$1"; shift
+  docker build --quiet --provenance=false -t "ecsp/$name:dev" "$@" >/dev/null && echo "built ecsp/$name:dev"
+}
+one() {
+  case "$1" in
+    simulator) build simulator --build-context "simulator=$SIMULATOR" \
+      --build-arg "SIMULATOR_COMMIT=$(git -C "$SIMULATOR" rev-parse HEAD 2>/dev/null || true)" "$PROJECT/generator" ;;
+    training) build training --build-context "data=$PROJECT/generator/data" "$PROJECT/training" ;;
+    api|monitor|dashboard) build "$1" "$PROJECT/$1" ;;
+    *) stop "unknown image $1" ;;
+  esac
+}
+images=("$@"); [ $# -gt 0 ] || images=(simulator training api monitor dashboard)
+pids=(); for i in "${images[@]}"; do one "$i" & pids+=($!); done
+for p in "${pids[@]}"; do wait "$p" || stop "a build failed"; done
+if [ -f "$CONFIG" ]; then
+  require_kind_cluster
+  kind load docker-image --name "$CLUSTER" $(printf 'ecsp/%s:dev ' "${images[@]}")
+fi

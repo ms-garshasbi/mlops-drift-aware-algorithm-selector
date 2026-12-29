@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+set -euo pipefail
+PROJECT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+export KUBECONFIG=/dev/null
+project() {
+  local file
+  for file in "$PROJECT"/bin/* "$PROJECT"/tests/*.sh; do bash -n "$file"; done
+  bash "$PROJECT/tests/guard.sh"
+  kubectl kustomize "$PROJECT/k8s" >/dev/null && echo "ok   Kubernetes files"
+  node -e 'for (const f of process.argv.slice(1)) JSON.parse(require("fs").readFileSync(f, "utf8"))' \
+    "$PROJECT"/generator/config*.json && echo "ok   settings"
+}
+one() {
+  echo "== $1"
+  case "$1" in
+    generator) cd "$PROJECT/generator"; [ -d node_modules ] || npm ci --ignore-scripts --no-audit --no-fund; npm test ;;
+    dashboard) cd "$PROJECT/dashboard"; npm test ;;
+    training|api|monitor) cd "$PROJECT/$1"; uv run --frozen pytest -q ;;
+    project) project ;;
+    *) echo "unknown part $1" >&2; exit 1 ;;
+  esac
+}
+[ $# -gt 0 ] || set -- project generator training api monitor dashboard
+for part in "$@"; do one "$part"; done
+echo "All tests passed: $*"

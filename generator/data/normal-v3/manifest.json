@@ -1,0 +1,150 @@
+{
+  "createdAt": "2026-12-31T13:19:56.950Z",
+  "profile": "normal",
+  "seed": 21,
+  "workers": 5,
+  "seconds": 400,
+  "skipped": [],
+  "baseScenarios": 600,
+  "rows": 12600,
+  "wins": {
+    "LRC": 3232,
+    "SA": 4478,
+    "M-2-4-8": 2059,
+    "GA": 438,
+    "LP": 168,
+    "M-8-4-3": 2225
+  },
+  "failures": {
+    "LRC": 2,
+    "SA": 2,
+    "M-2-4-8": 17,
+    "GA": 3,
+    "LP": 22,
+    "M-8-4-3": 14
+  },
+  "features": [
+    "node_cpu_mean",
+    "node_cpu_std",
+    "node_memory_mean",
+    "node_memory_std",
+    "node_reliability_mean",
+    "node_reliability_std",
+    "cpu_ratio",
+    "memory_ratio",
+    "service_cpu_mean",
+    "service_cpu_std",
+    "service_memory_mean",
+    "service_memory_std",
+    "service_data_size_mean",
+    "service_data_size_std",
+    "service_reliability_mean",
+    "service_reliability_std",
+    "link_bandwidth_mean",
+    "link_bandwidth_std",
+    "link_delay_mean",
+    "link_delay_std",
+    "bandwidth_ratio",
+    "users",
+    "computing_nodes",
+    "components",
+    "versions",
+    "alpha",
+    "beta"
+  ],
+  "simulatorCommit": "153010df99e076eae88d6bdc481e1087668df095",
+  "neuralWeightsSha256": "8c063fe25f28bc2047eeee76b13553ed95dde0ae8a6c7a79475c76ee84b4e5c4",
+  "datasetSha256": "b5b2f0750b6b28b0ddb2af70eddb8c616c77f6c3f099d462cb77e8d2b37372a6",
+  "config": {
+    "pool": [
+      "LRC",
+      "SA",
+      "M-2-4-8",
+      "GA",
+      "LP",
+      "M-8-4-3"
+    ],
+    "fallback": "TCA",
+    "referenceHeuristics": [
+      "LRC",
+      "TCA",
+      "MP"
+    ],
+    "alphaStep": 0.05,
+    "qualityWeights": {
+      "responseTime": 0.333333,
+      "softwareReliability": 0.333333,
+      "hardwareReliability": 0.333333
+    },
+    "typicalResponseTime": 8.2,
+    "algorithms": {
+      "SA": {
+        "temperature": 0.001,
+        "termination": 0.000005,
+        "alpha": 0.994716,
+        "rate": 0.02
+      },
+      "GA": {
+        "populationSize": 20,
+        "iteration": 200,
+        "mutationRate": 0.02,
+        "crossoverRate": 0.5,
+        "selectionSize": 8
+      }
+    },
+    "profiles": {
+      "normal": {
+        "users": [
+          2,
+          20
+        ],
+        "computingNodes": [
+          4,
+          50
+        ],
+        "components": [
+          3,
+          6
+        ],
+        "versions": [
+          2,
+          4
+        ],
+        "capacityPercentage": [
+          0.25,
+          0.6
+        ],
+        "workloadSeconds": [
+          0.1,
+          0.25,
+          0.5,
+          1
+        ],
+        "dataSizeMin": [
+          1,
+          15
+        ],
+        "serviceReliabilityMin": [
+          0.9,
+          0.985
+        ],
+        "bandwidthScale": [
+          0.3,
+          2
+        ],
+        "delayScale": [
+          0.5,
+          3
+        ],
+        "capacityScale": [
+          0.6,
+          1.8
+        ],
+        "nodeReliabilityDrop": [
+          0,
+          0.06
+        ]
+      }
+    }
+  }
+}
