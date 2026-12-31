@@ -14,23 +14,17 @@ The main idea is based on our paper "A Learning-based Algorithm Selection Framew
 
 ## Framework
 
-The diagram at the top of this page shows the workflow of the framework, which consists of four parts.
+The framework consists of four parts, as shown in the diagram above. All of them run as containers on a local Kubernetes cluster.
 
-**Edge–cloud continuum.** A simulator generates scenarios with different users, services, computing nodes and network conditions. The conditions can change gradually over time, which creates an incremental drift.
+**Edge–cloud continuum.** A simulator generates scenarios with different users, services, computing nodes and network conditions, which can change gradually over time.
 
-**Algorithm selection.** For every scenario, the selector receives three groups of features: system features (computing nodes and network), service features (users, service components and their demand), and Service Level Agreement (SLA) requirements (the importance of solution quality relative to runtime). It then selects one algorithm from a pool of heuristics, metaheuristics and ML models. The algorithm is executed, and the scenario is saved with its result. If no feasible placement is found, the backup algorithm is used. The selector is provided as a REST API and loads a new model without a restart.
+**Algorithm selection.** For every scenario, the selector receives system features, service features and Service Level Agreement (SLA) requirements. It then selects one algorithm from a pool of heuristics, metaheuristics and ML models, which is executed. The selector is provided as a REST API.
 
-**Model adaptation.** The drift monitor compares the features of recent scenarios with the reference data of the current model, using a two-sample Kolmogorov–Smirnov test. When a drift is detected, all algorithms are executed on the most recent scenarios to determine the best one for each of them. A Kubernetes job then trains a new model on these labelled scenarios.
+**Model adaptation.** The drift monitor compares recent scenarios with the reference data of the current model, using a Kolmogorov–Smirnov test. When a drift is detected, all algorithms are executed on recent scenarios to label them, and a Kubernetes job trains a new model. It is deployed only if it performs significantly better than the current one on unseen scenarios. MLflow tracks all training runs and model versions.
 
-The new model is compared with the current one on unseen scenarios. It is deployed only if its improvement is statistically supported; otherwise, the current model remains in use. MLflow records every training run with its parameters, metrics and data, and stores all model versions, so that each decision can be traced and an earlier model can be restored.
-
-**Monitoring.** Prometheus collects measurements from all services, such as the drift level, the number of requests and the model performance. The dashboard below shows the framework in real time and is also used to change the scenarios.
+**Monitoring.** Prometheus collects measurements from all services, and the dashboard shows the framework in real time. The scenarios can also be changed there.
 
 ![Dashboard of the framework](docs/dashboard.jpg)
-
-*The dashboard, with the scenario settings, the live plots and the framework.*
-
-All parts run as separate containers on a local Kubernetes cluster. Automatic tests and image builds are defined with GitHub Actions.
 
 ## Getting Started
 
