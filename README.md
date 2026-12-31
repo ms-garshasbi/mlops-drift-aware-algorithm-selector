@@ -8,9 +8,7 @@
   <em>Recorded run: a drift is detected, and a better model is trained and deployed (<a href="https://ms-garshasbi.github.io/mlops-drift-aware-algorithm-selector/">interactive demo</a>).</em>
 </p>
 
-Service placement determines where the components of a service are executed in an edge–cloud environment. Many placement algorithms exist, but no single one performs best in all scenarios.
-
-This project implements a learning-based algorithm selector as a complete MLOps system. For each scenario, a Machine Learning (ML) model selects the algorithm with the best expected trade-off between solution quality and runtime. The system detects drift, retrains the model automatically, and deploys a new model only if it outperforms the current one. On unseen simulated scenarios, the initial selector achieved an average regret (additional cost compared with the best algorithm for each scenario) of 0.007, compared with 0.044 for the best individual algorithm.
+This project implements a learning-based algorithm selector for edge–cloud service placement as a complete MLOps system. For each scenario, a Machine Learning (ML) model selects the algorithm with the best expected trade-off between solution quality and runtime. The system detects drift, retrains the model automatically, and deploys a new model only if it outperforms the current one. On unseen simulated scenarios, the initial selector achieved an average regret (additional cost compared with the best algorithm for each scenario) of 0.007, compared with 0.044 for the best individual algorithm.
 
 The main idea is based on our paper "A Learning-based Algorithm Selection Framework for Edge-Cloud Service Placement" (IEEE CloudCom 2026, doi: [10.1109/CloudCom71355.2026.00019](https://doi.org/10.1109/CloudCom71355.2026.00019)). In contrast to the paper, where the selector is trained once and evaluated in experiments, this project runs it as a continuous system with drift-triggered retraining, and uses a slightly different pool of six algorithms.
 
