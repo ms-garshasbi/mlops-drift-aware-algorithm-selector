@@ -4,7 +4,9 @@
   <img src="docs/demo.gif" alt="Recorded run of the framework" width="680">
 </p>
 
-*Recorded run: a drift is detected, and a better model is trained and deployed ([interactive demo](https://ms-garshasbi.github.io/mlops-drift-aware-algorithm-selector/)).*
+<p align="center">
+  <em>Recorded run: a drift is detected, and a better model is trained and deployed (<a href="https://ms-garshasbi.github.io/mlops-drift-aware-algorithm-selector/">interactive demo</a>).</em>
+</p>
 
 Service placement determines where the components of a service are executed in an edge–cloud environment. Many placement algorithms have been proposed, but no single algorithm performs best in all scenarios. The most suitable one depends on the scale of the system, the available resources, the network, the service demand and the Service Level Agreement (SLA) preferences.
 
