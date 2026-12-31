@@ -1,4 +1,4 @@
-# MLOps Framework for Service Placement Algorithm Selection
+## MLOps Framework for Service Placement Algorithm Selection
 
 <p align="center">
   <img src="docs/demo.gif" alt="Recorded run of the framework" width="680">
