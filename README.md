@@ -4,7 +4,7 @@
   <img src="docs/demo.gif" alt="Recorded run of the framework" width="680">
 </p>
 
-*A recorded run: a drift is detected, all algorithms are executed on recent scenarios, and a new model is trained. It outperforms the current model on unseen scenarios and is therefore deployed. An [interactive version](https://ms-garshasbi.github.io/mlops-drift-aware-algorithm-selector/) is available online.*
+*Recorded run: a drift is detected, and a better model is trained and deployed ([interactive demo](https://ms-garshasbi.github.io/mlops-drift-aware-algorithm-selector/)).*
 
 Service placement determines where the components of a service are executed in an edge–cloud environment. Many placement algorithms have been proposed, but no single algorithm performs best in all scenarios. The most suitable one depends on the scale of the system, the available resources, the network, the service demand and the Service Level Agreement (SLA) preferences.
 
