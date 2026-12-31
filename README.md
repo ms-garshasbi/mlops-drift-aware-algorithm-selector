@@ -1,4 +1,4 @@
-# An MLOps Framework for Service Placement Algorithm Selection in the Edge–Cloud Continuum
+# MLOps Framework for Service Placement Algorithm Selection
 
 ![Recorded run of the framework](docs/demo.gif)
 
