@@ -14,13 +14,10 @@ This project implements a learning-based algorithm selector for edge–cloud ser
 
 The framework consists of four parts, as shown in the diagram above. All of them run as containers on a local Kubernetes cluster.
 
-**Edge–cloud continuum:** A simulator generates scenarios with different users, services, computing nodes and network conditions, which can change gradually over time.
-
-**Algorithm selection:** For every scenario, the selector receives system features, service features and Service Level Agreement (SLA) requirements. It then selects one algorithm from a pool of heuristics, metaheuristics and ML models. The selector is provided as a REST API.
-
-**Model adaptation:** The drift monitor compares recent scenarios with the current model's reference data using a Kolmogorov–Smirnov test. When a drift is detected, all algorithms are executed on recent scenarios to label them, and a Kubernetes job trains a new model. It is deployed only if it performs significantly better than the current one on unseen scenarios. MLflow tracks all training runs and model versions.
-
-**Monitoring:** Prometheus collects measurements from all services, and the dashboard shows the framework in real time. The scenarios can also be changed there.
+- **Edge–cloud continuum:** A simulator generates scenarios with different users, services, computing nodes and network conditions, which can change gradually over time.
+- **Algorithm selection:** For every scenario, the selector receives system features, service features and Service Level Agreement (SLA) requirements. It then selects one algorithm from a pool of heuristics, metaheuristics and ML models. The selector is provided as a REST API.
+- **Model adaptation:** The drift monitor compares recent scenarios with the current model's reference data using a Kolmogorov–Smirnov test. When a drift is detected, all algorithms are executed on recent scenarios to label them, and a Kubernetes job trains a new model. It is deployed only if it performs significantly better than the current one on unseen scenarios. MLflow tracks all training runs and model versions.
+- **Monitoring:** Prometheus collects measurements from all services, and the dashboard shows the framework in real time. The scenarios can also be changed there.
 
 ![Dashboard of the framework](docs/dashboard.jpg)
 
