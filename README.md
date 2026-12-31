@@ -23,43 +23,52 @@ The framework consists of four parts, as shown in the diagram above. All of them
 
 ### Getting Started
 
-1. Download this project and the simulator:
+1. **Download the project and the simulator**
 
-```bash
-git clone https://github.com/ms-garshasbi/mlops-drift-aware-algorithm-selector.git
-cd mlops-drift-aware-algorithm-selector
-git clone https://github.com/ms-garshasbi/service-placement-simulator.git ../service-placement-simulator
-git -C ../service-placement-simulator checkout 153010df99e076eae88d6bdc481e1087668df095
-```
+   ```bash
+   git clone https://github.com/ms-garshasbi/mlops-drift-aware-algorithm-selector.git
+   cd mlops-drift-aware-algorithm-selector
+   git clone https://github.com/ms-garshasbi/service-placement-simulator.git ../service-placement-simulator
+   git -C ../service-placement-simulator checkout 153010df99e076eae88d6bdc481e1087668df095
+   ```
 
-2. Create the cluster, build the images and deploy the system:
+2. **Create the cluster, build the images and deploy the system**
 
-```bash
-bin/ecsp-cluster create
-bin/ecsp-build
-bin/ecsp-kubectl apply -k k8s
-```
+   ```bash
+   bin/ecsp-cluster create
+   bin/ecsp-build
+   bin/ecsp-kubectl apply -k k8s
+   ```
 
-3. Check that all services are running, then open the dashboard at http://localhost:3000:
+3. **Check that all services are running**
 
-```bash
-bin/ecsp-kubectl -n ecsp get pods
-```
+   ```bash
+   bin/ecsp-kubectl -n ecsp get pods
+   ```
 
-4. Introduce a drift, for example a gradual change to a higher CPU demand:
+   Then open the dashboard at http://localhost:3000.
 
-```bash
-curl -X POST localhost:8010/profile -d '{"profile": "cpu-heavy"}'
-```
+4. **Introduce a drift**
 
-The adaptation can be followed on the dashboard. MLflow is available at http://localhost:5050, the documentation of the API at http://localhost:8000/docs, and Prometheus at http://localhost:9090.
+   For example, a gradual change to a higher CPU demand:
 
-5. Run the tests, or remove the cluster with all its data:
+   ```bash
+   curl -X POST localhost:8010/profile -d '{"profile": "cpu-heavy"}'
+   ```
 
-```bash
-bin/ecsp-test
-bin/ecsp-cluster delete
-```
+   The adaptation can be followed on the dashboard. MLflow is available at http://localhost:5050, the documentation of the API at http://localhost:8000/docs, and Prometheus at http://localhost:9090.
+
+5. **Run the tests**
+
+   ```bash
+   bin/ecsp-test
+   ```
+
+6. **Remove the cluster with all its data**
+
+   ```bash
+   bin/ecsp-cluster delete
+   ```
 
 The `bin/ecsp-*` commands only access the cluster of this project and do not affect other Kubernetes clusters.
 
